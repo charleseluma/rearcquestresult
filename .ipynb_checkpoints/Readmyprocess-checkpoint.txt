@@ -1,0 +1,13 @@
+I approached it the same way I would a detection engineering project in a SOC:
+
+Data prep:
+I started with Sysmon logs, specifically DNS events (EventCode 22). I parsed the raw JSON into structured fields like host, user, process, and domain, and registered it as a Spark SQL view so I could query it easily.
+
+Detection engineering:
+The hypothesis was that a phishing attachment could cause Office processes like winword.exe or excel.exe to make suspicious DNS calls. I wrote a query that filtered DNS activity from those Office processes and excluded internal or Microsoft-owned domains. That gave me clear evidence of Office processes reaching out to external, potentially malicious domains — proving the hypothesis.
+
+Alert packaging:
+I then normalized those results into a consistent schema, added metadata like rule_id, MITRE ATT&CK techniques, and a base risk score. From there I packaged each detection into an “alert row” that an analyst would see — with fields like time, host, process, domain, severity, and a short description.
+
+Threat intel enrichment:
+Finally, I enriched the alerts with a mock threat intel dataset. For example, when winword.exe queried www.mediafire.com, it was flagged as malicious by OpenPhish. The enrichment raised the risk score and severity to high, which shows how TI can reprioritize alerts for faster triage.

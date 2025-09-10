@@ -1,0 +1,2 @@
+time,host,user,process,process_id,domain,reason
+2023-01-27T06:30:16.279-05:00,win-host-ctus-attack-range-212,,c:\program files\microsoft office\root\office16\winword.exe,4200,www.mediafire.com,"Office process made external, non-Microsoft DNS request"
